@@ -12,5 +12,7 @@
         if ($null -eq $v) { return $false }
         return ($v -gt 0 -and $v -le 900)
     }
-    RemediationHint = 'Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System InactivityTimeoutSecs 900'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'InactivityTimeoutSecs') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'InactivityTimeoutSecs' -Value 900 }
+    RemediationHint = 'InactivityTimeoutSecs = 900'
 }

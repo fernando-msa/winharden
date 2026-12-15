@@ -13,5 +13,15 @@
             return (-not ($p | Where-Object { -not $_.Enabled }))
         } catch { return 'N/A' }
     }
+    Backup = {
+        $lines = @()
+        try {
+            Get-NetFirewallProfile -ErrorAction Stop | Where-Object { -not $_.Enabled } | ForEach-Object {
+                $lines += ("Set-NetFirewallProfile -Name '{0}' -Enabled False" -f $_.Name)
+            }
+        } catch { }
+        return $lines
+    }
+    Remediate = { Set-NetFirewallProfile -All -Enabled True }
     RemediationHint = 'Set-NetFirewallProfile -All -Enabled True'
 }

@@ -12,5 +12,7 @@
         if ($null -eq $v) { return 'N/A' }
         return ([int]$v -le 4)
     }
-    RemediationHint = 'Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" CachedLogonsCount 4'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'CachedLogonsCount') }
+    Remediate = { Set-RegString -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'CachedLogonsCount' -Value '4' }
+    RemediationHint = 'CachedLogonsCount = 4'
 }

@@ -14,5 +14,7 @@
         if ($null -eq $nla) { return $false }
         return ($nla -eq 1)
     }
-    RemediationHint = 'Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" UserAuthentication 1'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name 'UserAuthentication') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name 'UserAuthentication' -Value 1 }
+    RemediationHint = 'UserAuthentication = 1'
 }

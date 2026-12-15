@@ -12,5 +12,7 @@
         if ($null -eq $v) { return $false }
         return ($v -eq 1)
     }
-    RemediationHint = 'Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System EnableLUA 1'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'EnableLUA') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'EnableLUA' -Value 1 }
+    RemediationHint = 'EnableLUA = 1 (requer reinicio)'
 }

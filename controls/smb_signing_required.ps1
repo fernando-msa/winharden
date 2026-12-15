@@ -12,5 +12,7 @@
         if ($null -eq $v) { return $false }
         return ($v -eq 1)
     }
-    RemediationHint = 'Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters RequireSecuritySignature 1'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' -Name 'RequireSecuritySignature') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' -Name 'RequireSecuritySignature' -Value 1 }
+    RemediationHint = 'RequireSecuritySignature = 1'
 }

@@ -36,6 +36,7 @@ function Write-WinHardenHtml {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>winharden - relatorio CIS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%231f6feb'%20d='M12%202l8%203v6c0%205-3.4%208.7-8%2011-4.6-2.3-8-6-8-11V5l8-3z'/%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; }
   body { margin:0; font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif; background:#0d1117; color:#e6edf3; }
@@ -59,7 +60,7 @@ function Write-WinHardenHtml {
 </head>
 <body>
 <header>
-  <h1>🛡️ winharden <span>- relatorio de conformidade CIS</span></h1>
+  <h1>winharden <span>- relatorio de conformidade CIS</span></h1>
   <p class="sub">Alvo: $Target &middot; Gerado em $generated</p>
   <div class="score">$Score%</div>
   <div class="counts">$pass conformes &middot; $fail nao conformes &middot; $na nao aplicaveis</div>

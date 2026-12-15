@@ -13,5 +13,7 @@
             return (-not $g.Enabled)
         } catch { return 'N/A' }
     }
+    Backup = { @('Enable-LocalUser -Name Guest') }
+    Remediate = { Disable-LocalUser -Name 'Guest' }
     RemediationHint = 'Disable-LocalUser -Name Guest'
 }

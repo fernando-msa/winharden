@@ -12,5 +12,7 @@
         if ($null -eq $v) { return $false }
         return ($v -eq 1)
     }
-    RemediationHint = 'Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging EnableScriptBlockLogging 1'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' -Name 'EnableScriptBlockLogging') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging' -Name 'EnableScriptBlockLogging' -Value 1 }
+    RemediationHint = 'EnableScriptBlockLogging = 1'
 }

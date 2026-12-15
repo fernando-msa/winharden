@@ -12,5 +12,7 @@
         if ($null -eq $v) { return $false }
         return ($v -eq 0)
     }
-    RemediationHint = 'Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient" EnableMulticast 0'
+    Backup = { @(Get-RegRestoreLine -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient' -Name 'EnableMulticast') }
+    Remediate = { Set-RegDword -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient' -Name 'EnableMulticast' -Value 0 }
+    RemediationHint = 'EnableMulticast = 0'
 }

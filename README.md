@@ -18,7 +18,7 @@ Audita (e, a partir da v0.2, aplica) controles de segurança do **CIS Benchmark*
 
 ## O que é
 
-**winharden** audita uma máquina Windows contra controles do **CIS Benchmark** (Windows 11 e Server), gera um **relatório de conformidade** (HTML + JSON) e, quando autorizado, aplicará as correções de forma controlada e reversível.
+**winharden** audita uma máquina Windows contra controles do **CIS Benchmark** (Windows 11 e Server), gera um **relatório de conformidade** (HTML + JSON) e, quando autorizado, aplica as correções de forma controlada e reversível.
 
 É o par defensivo do [Corvo](https://github.com/fernando-msa/corvo): enquanto o Corvo *detecta* o que já aconteceu, o winharden atua **antes**, reduzindo a superfície de ataque (o lado *Protect* do NIST CSF).
 
@@ -28,8 +28,8 @@ Audita (e, a partir da v0.2, aplica) controles de segurança do **CIS Benchmark*
 
 ## Segurança em primeiro lugar
 
-- **Auditoria é o padrão.** A versão atual (v0.1) **só lê e reporta — nunca altera nada**.
-- **Remediação exigirá `-Apply` explícito** (v0.2), com **`-WhatIf`** e **backup + `rollback.ps1`** antes de qualquer mudança.
+- **Auditoria é o padrão.** Sem `-Apply`, o winharden **só lê e reporta — nunca altera nada**.
+- **Remediação exige `-Apply` explícito**, com **`-WhatIf`** para prévia e **backup + `rollback.ps1`** antes de qualquer mudança.
 - **Granular.** Rodar por perfil (**CIS Level 1 / Level 2**) ou por IDs de controle (`-Only` / `-Exclude`).
 - **Sem BitLocker por padrão.** Dado o alto giro de máquinas do parque, criptografia de disco fica fora (opt-in no futuro).
 
@@ -53,9 +53,22 @@ Pré-requisito: Windows PowerShell 5.1 (já vem no Windows) ou PowerShell 7+.
 .\winharden.ps1 -NoOpen
 ```
 
-No Windows, o atalho **`auditar.cmd`** faz isso por você (já com a ExecutionPolicy contornada só para esta execução).
+No Windows, o atalho **`auditar.cmd`** faz a auditoria por você (já com a ExecutionPolicy contornada só para esta execução).
 
-> **Planejado (v0.2):** `.\winharden.ps1 -Apply -WhatIf` (prévia) e `.\winharden.ps1 -Apply` (aplica, com backup).
+### Remediação (v0.2)
+
+```powershell
+# PREVIA: mostra o que seria alterado, sem alterar nada
+.\winharden.ps1 -Apply -WhatIf
+
+# APLICA as correcoes dos controles reprovados (faz backup + rollback antes)
+.\winharden.ps1 -Apply
+
+# reverter a ultima aplicacao
+.\backups\<timestamp>\rollback.ps1
+```
+
+A remediação só mexe nos controles **reprovados**, gera um `rollback.ps1` em `backups\<timestamp>\` **antes** de qualquer mudança, e é idempotente. Controles sem remediação automática (ex.: presença de antivírus) são apenas reportados.
 
 ---
 
@@ -96,7 +109,7 @@ reports/                 # saida dos relatorios
 ## Roadmap
 
 - [x] **v0.1 — Núcleo de auditoria.** Engine + formato de controle + 12 controles comuns + relatório HTML/JSON.
-- [ ] **v0.2 — Remediação segura.** `-Apply`, `-WhatIf`, backup e `rollback.ps1`.
+- [x] **v0.2 — Remediação segura.** `-Apply`, `-WhatIf`, backup e `rollback.ps1` por execução.
 - [ ] **v0.3 — Perfis e alvos.** Mais controles L1/L2, específicos de Win 11 vs Server.
 - [ ] **v0.4 — Mapeamentos no relatório.** CIS + MITRE + ISO 27001 detalhados; exportação de postura para consumo por SIEM.
 
@@ -104,7 +117,7 @@ reports/                 # saida dos relatorios
 
 ## Status
 
-🚧 **v0.1 — auditoria (somente leitura).** Projeto pessoal de estudo e portfólio em hardening/segurança defensiva.
+🚧 **v0.2 — auditoria + remediação segura.** Projeto pessoal de estudo e portfólio em hardening/segurança defensiva.
 
 ## Licença
 

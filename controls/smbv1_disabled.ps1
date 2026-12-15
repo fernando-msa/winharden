@@ -13,5 +13,7 @@
             return (-not $c.EnableSMB1Protocol)
         } catch { return 'N/A' }
     }
+    Backup = { @('Set-SmbServerConfiguration -EnableSMB1Protocol $true -Force') }
+    Remediate = { Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force }
     RemediationHint = 'Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force'
 }
