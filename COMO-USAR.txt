@@ -1,0 +1,26 @@
+WINHARDEN - como usar (Windows)
+===============================
+
+Pre-requisito: Windows PowerShell 5.1 (ja vem no Windows) ou PowerShell 7+.
+
+1) PRIMEIRA VEZ - git (opcional, para versionar)
+   Dois cliques em  configurar-git.cmd
+   (liga esta pasta ao repositorio github.com/fernando-msa/winharden)
+
+2) RODAR A AUDITORIA
+   Dois cliques em  auditar.cmd
+   -> roda os checks (SOMENTE LEITURA, nao altera nada)
+   -> gera o relatorio em reports\ e abre no navegador
+
+   Linha de comando (opcional):
+     powershell -ExecutionPolicy Bypass -File winharden.ps1
+     powershell -ExecutionPolicy Bypass -File winharden.ps1 -Profile L1
+
+3) ENVIAR / BAIXAR do GitHub
+   git-enviar.cmd  (add + commit + push)
+   git-baixar.cmd  (git pull)
+
+IMPORTANTE
+- Esta versao (v0.1) e SOMENTE AUDITORIA. Nao modifica o sistema.
+- A remediacao (-Apply, com backup e rollback) chega na v0.2.
+- Nao e certificado oficial CIS; valide contra o benchmark antes de agir.

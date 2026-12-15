@@ -1,0 +1,7 @@
+# relatorios e backups gerados
+reports/*.html
+reports/*.json
+backups/
+# PowerShell / editores
+*.log
+.vscode/
